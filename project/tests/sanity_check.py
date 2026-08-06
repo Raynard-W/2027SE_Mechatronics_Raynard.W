@@ -1,16 +1,24 @@
 """
-Read distance from the PiicoDev Ultrasonic Rangefinder
-More examples: https://github.com/CoreElectronics/CE-PiicoDev-Ultrasonic-Rangefinder-MicroPython-Module
+PiicoDev VEML6040 minimal example code
+Displays Raw Data, and classifies colours as fruits
+More examples: https://github.com/CoreElectronics/CE-PiicoDev-VEML6040-MicroPython-Module
 """
 
-from PiicoDev_Ultrasonic import PiicoDev_Ultrasonic
-from PiicoDev_Unified import sleep_ms
+from PiicoDev_VEML6040 import PiicoDev_VEML6040
+from PiicoDev_Unified import sleep_ms  # cross-platform compatible sleep function
 
-ranger = PiicoDev_Ultrasonic()  # Initialise the rangefinder
+# Associate a hue value with a fruit name
+fruitList = {"apple": 0, "carrot": 60, "lime": 120}
+
+colourSensor = PiicoDev_VEML6040()  # initialise the sensor
 
 while True:
+    ### Example 1: Print Raw RGB Data
+    data = colourSensor.readRGB()  # Read the sensor (Colour space: Red Green Blue)
+    red = data["red"]  # extract the RGB information from data
+    grn = data["green"]
+    blu = data["blue"]
 
-    print(ranger.distance_mm)
-
-    ranger.led = not ranger.led  # blink the LED every loop
-    sleep_ms(100)
+    print(
+        str(blu) + " Blue  " + str(grn) + " Green  " + str(red) + " Red"
+    )  # Print the data. Printing as BGR so the Thonny plot-colours match nicely :)
