@@ -36,15 +36,16 @@
 
 ### 1.1 Purpose
 
+To establish the functional specifications for an object oriented mechatronic prototype. This file serves as a reference for design and testing values of the prototype.
+
 ### 1.2 Scope
 
 **In scope:**
 
--
--
+- -Path tracking of continuous marks, ultrasonic obstacle sensor detection, 90 degree turns, OLED status delivery on request.
 - **Out of scope:**
 
--
+-Remote control over robot,path finding and rerouting.
 
 ### 1.3 Definitions & Acronyms
 
@@ -60,24 +61,29 @@ See [Glossary](#11-glossary).
 
 ### 2.1 Product Perspective
 
+This prototype is a control based mechatronic running on a microcontroller. It reads nearby obstacles, and commands wheels to reroute to another path. It acts as a transportational asset in a warehouse industry environment.
+
 ### 2.2 Product Functions (Summary)
 
--
--
--
--
+- -Detects obstacles with ultrasonic range finder, triggering stop state.
+  -Reads left and right sensors to determine which way to proceed.
+  -Displays current robot state on an OLED display.
 
 ### 2.3 User Characteristics
 
-| User / Stakeholder | Description | Needs |
-| ------------------ | ----------- | ----- |
-|                    |             |       |
-|                    |             |       |
-|                    |             |       |
+| User / Stakeholder   | Description                                                                        | Needs                                                                                        |
+| -------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Warehouse supervisor | On the floor, monitoring and working with the prototype.                           | Requires immediate state of the robot on request to investigate errors without complex code. |
+| Maintenance team     | Detects and works through errors with the mechatronic, e.g broken wheels, battery. | Requires layout of the mechatronic to replace i2c batteries.                                 |
+| Software developer   | Codes and determines how the prototype will run.                                   | Regular run-time code to check for any code errors to check performance.                     |
 
 ### 2.4 Operating Environment
 
+The mechatronic/vehicle operates in an flat, indoor warehouse.
+
 ### 2.5 Design & Implementation Philosophy (Wagile)
+
+The project starts with a Waterfall approach regarding class diagrams and requirement definitions. Then it shifts to an Agile approach for its induvidual sprints with regular git commits.
 
 ---
 
@@ -85,50 +91,51 @@ See [Glossary](#11-glossary).
 
 ### 3.1 Constraints
 
-| ID  | Constraint | Rationale |
-| --- | ---------- | --------- |
-| C-1 |            |           |
-| C-2 |            |           |
-| C-3 |            |           |
-| C-4 |            |           |
-| C-5 |            |           |
-| C-6 |            |           |
+| ID  | Constraint           | Rationale                                                                             |
+| --- | -------------------- | ------------------------------------------------------------------------------------- |
+| C-1 | 10-20 ms tick budget | Execution loops must process every tick to avoid time lags or bugs in the system.     |
+| C-2 | Chassis dimensions   | The physical space of the structure is limited to 205mm in length and 115mm in width. |
+| C-3 | d                    | d                                                                                     |
+| C-4 | d                    | d                                                                                     |
+| C-5 | d                    | d                                                                                     |
+| C-6 | d                    | d                                                                                     |
 
 ### 3.2 Assumptions
 
--
+-It is assumed that the line markings are continuous and the power battery remains sufficient enough to power the servos.
+
 - ***
 
 ## 4. Functional Requirements
 
 ### 4.1 Navigation & Movement
 
-| ID   | Requirement | Priority | Verification |
-| ---- | ----------- | -------- | ------------ |
-| FR-1 |             |          |              |
-| FR-2 |             |          |              |
-| FR-3 |             |          |              |
-| FR-4 |             |          |              |
-| FR-5 |             |          |              |
-| FR-6 |             |          |              |
-| FR-7 |             |          |              |
+| ID   | Requirement                                                          | Priority | Verification                            |
+| ---- | -------------------------------------------------------------------- | -------- | --------------------------------------- |
+| FR-1 | System should continuously follow black line path                    | High     | Read colour sensors                     |
+| FR-2 | System should decide which path is clear of an obstacle              | High     | Check both left and right range sensors |
+| FR-3 | Make sure froward driving is stable using the ultrasonic range finer | High     | Testing distance calculations           |
+| FR-4 | Stop forward movement when obstacle is detected in range             | High     | Testing brakes when obstacle in range   |
+| FR-5 | The robot must pivot 90-degrees left or right.                       | High     | Testing wheels and turning              |
+| FR-6 | Continue on line path after rerouting                                | High     | Recovery path path finding tests        |
+| FR-7 | Stop systems when goal is reached                                    | High     | System complete tests                   |
 
 ### 4.2 State Management & Control
 
-| ID    | Requirement | Priority | Verification |
-| ----- | ----------- | -------- | ------------ |
-| FR-8  |             |          |              |
-| FR-9  |             |          |              |
-| FR-10 |             |          |              |
-| FR-11 |             |          |              |
+| ID    | Requirement                                                                                                                       | Priority | Verification                                                    |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------- |
+| FR-8  | Robot must follow 2cm black line                                                                                                  | High     | Test with line sensors                                          |
+| FR-9  | Stop when an obstacle is detected within 10cm, then pivot 90 degrees, drive forward 10cm, then pivot again and continue its path. | High     | Measure the stop, turn and go forward distance.                 |
+| FR-10 | Maintain the states : Stationary, moving, rotating, reversing, detecting obstacle, obstacle detected, line searching.             | High     | Make sure all states are implemented in code                    |
+| FR-11 | When a gap in the path occurs, robot should be in searching for line state and continue until line is found                       | High     | Have a small gap in the line and test the robot moving over it. |
 
 ### 4.3 User Interface (Observer Feedback)
 
-| ID    | Requirement | Priority | Verification |
-| ----- | ----------- | -------- | ------------ |
-| FR-12 |             |          |              |
-| FR-13 |             |          |              |
-| FR-14 |             |          |              |
+| ID    | Requirement                                                                                                                       | Priority | Verification                                                                                        |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------- |
+| FR-12 | The OLED display will continuously update its current state when in operation                                                     | High     | Observing the OLED display screen while it is performing its movements                              |
+| FR-13 | Display its current obstacle distance and how far it is                                                                           | Low      | Place objects in its sensors range and verify the distance changed                                  |
+| FR-14 | Display an error message on the OLED display when unable to update its current state for the maintenance team to assist with bugs | Low      | When a path failure occurs test and implement an error message when unable to update current status |
 
 ---
 
