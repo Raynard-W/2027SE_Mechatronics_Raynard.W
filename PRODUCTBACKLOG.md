@@ -10,6 +10,13 @@ What problem your robot solves, who it helps, and what "finished" looks like. --
 | ID  | User Story | Priority | Acceptance Criteria | Status |
 | --- | ---------- | -------- | ------------------- | ------ |
 |     |            |          |                     |        |
+|     |            |          |                     |        |
+|     |            |          |                     |        |
+|     |            |          |                     |        |
+|     |            |          |                     |        |
+|     |            |          |                     |        |
+|     |            |          |                     |        |
+|     |            |          |                     |        |
 
 ## Changelog
 
