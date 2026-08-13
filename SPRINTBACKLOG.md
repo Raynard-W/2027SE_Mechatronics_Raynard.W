@@ -19,6 +19,15 @@ To implement core functions of the Autonomous Differential Drive Maze-Navigation
 
 ## Sprint Plan
 
+## Unit Test Summary Table
+
+| Test ID | Test Name               | What It Tests  | Input                                                                                   | Expected Output                                                                                                                          | Actual Output | Pass / Fail |
+| ------- | ----------------------- | -------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ----------- |
+| T1-01   | Line tracking           | KB-001         | Place the robot on a 2cm wide black line (tape) track over a light surface (white)      | The robot continuously moves forward and is aligned over the black tape.                                                                 | d             | d           |
+| T1-02   | Line loss driving timer | KB-003         | Deliberately make a big white gap in the black line while the robot is driving forward. | The robot continues for 1.5 seconds when it loses the line, then stops and shits down.                                                   | d             | d           |
+| T1-03   | Distance stop and turn  | KB-002, KB-004 | Place an object (solid object) 10cm in front of the robot while moving.                 | When it detects the obstacle in range, the robot stops, turns 90 degrees, moves 25cm forward, does a counter turn and continues forward. | d             | d           |
+| T1-04   | OLED state update       | KB-005         | Seeing if the state changes when the robot is in a different action                     | The OLED clears the current message and updates it with the new message matching its current state                                       | d             | d           |
+
 ## Sprint Review
 
 ## Sprint Retrospective
