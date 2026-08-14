@@ -1,51 +1,96 @@
+"""from machine import Pin, PWM
+from time import sleep
+from servo import (
+    Servo,
+)  # If this import fails, use: from lib.servo import Servo
+
+# Wiring confirmation:
+# Left wheel servo signal  -> GP14
+# Right wheel servo signal -> GP15
+
+left = Servo(PWM(Pin(26)))
+right = Servo(PWM(Pin(27)))
+
+# Continuous-rotation servo convention:
+# ~90 = stop, ~0 = full one way, ~180 = full the other way.
+# Opposed mounting means opposite commands for straight motion.
+LEFT_FWD = 0
+LEFT_REV = 180
+RIGHT_FWD = 180  # flip with RIGHT_REV if direction is wrong
+RIGHT_REV = 0
+
+try:
+    # Ensure stopped first
+    left.stop()
+    right.stop()
+    sleep(0.5)
+
+    # Forward for 2 seconds
+    left.set_angle(LEFT_FWD)
+    right.set_angle(RIGHT_FWD)
+    sleep(2)
+
+    # Backward for 2 seconds
+    left.set_angle(LEFT_REV)
+    right.set_angle(RIGHT_REV)
+    sleep(2)
+
+    # Stop
+    left.stop()
+    right.stop()
+
+    print("PASS")
+
+finally:
+    left.stop()
+    right.stop()
+    left.deinit()
+    right.deinit()
 """
-Sample code for servo library, demonstrating instantiation
-and setting angles for a positional servo. The resulting angles
-of a set_angle(x) call are:
 
-| Set angle | 180 Servo | 270 Servo |
-| --------- | --------- | --------- |
-|     0     |     0     |     0     |
-|     90    |     90    |     135   |
-|     180   |     180   |     270   |
-
-"""
-
-import time
-from servo import Servo
 from machine import Pin, PWM
+from time import sleep
+from servo import Servo  # If needed: from lib.servo import Servo
 
-servo_pwm = PWM(Pin(16))
+# Servo signal pins (update if your wiring is different)
+left = Servo(PWM(Pin(26)))
+right = Servo(PWM(Pin(27)))
 
-# Set the parameters of the servo pulses, more details in the "Documentation" section
-freq = 50
-min_us = 500
-max_us = 2500
-dead_zone_us = 1500
+# Continuous-rotation servo values
+STOP = 90
+LEFT_FWD, LEFT_REV = 180, 0
+RIGHT_FWD, RIGHT_REV = 0, 180  # swap these if direction is opposite
 
-# create a servo object
-my_servo = Servo(
-    pwm=servo_pwm, min_us=min_us, max_us=max_us, dead_zone_us=dead_zone_us, freq=freq
-)
+MOVE_TIME = 2  # seconds
 
+try:
+    # Stop first
+    left.set_angle(STOP)
+    right.set_angle(STOP)
+    sleep(0.5)
 
-while True:
-    # Set the Servo to the mid-point (90 is half way between zero and 180 degrees)
-    my_servo.set_angle(0)
-    time.sleep(5)  # Wait for 1 second
-    print("Servo at 0 degrees")
+    # Forward
+    left.set_angle(LEFT_FWD)
+    right.set_angle(RIGHT_FWD)
+    sleep(MOVE_TIME)
 
-    # Set the Servo to the left most position
-    my_servo.set_angle(90)
-    time.sleep(2)  # Wait for 1 second
-    print("Servo Stop")
+    # Stop briefly
+    left.set_angle(STOP)
+    right.set_angle(STOP)
+    sleep(0.5)
 
-    # Set the Servo to the right most position
-    my_servo.set_angle(180)
-    time.sleep(5)  # Wait for 1 second
-    print("Servo at 180 degrees")
+    # Reverse
+    left.set_angle(LEFT_REV)
+    right.set_angle(RIGHT_REV)
+    sleep(MOVE_TIME)
 
-    # Set the Servo to the left most position
-    my_servo.set_angle(90)
-    time.sleep(2)  # Wait for 1 second
-    print("Servo Stop")
+    # Final stop
+    left.set_angle(STOP)
+    right.set_angle(STOP)
+    print("PASS")
+
+finally:
+    left.set_angle(STOP)
+    right.set_angle(STOP)
+    left.deinit()
+    right.deinit()
