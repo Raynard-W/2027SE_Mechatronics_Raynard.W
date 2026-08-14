@@ -14,7 +14,7 @@ try:
     left.set_angle(STOP)
     right.set_angle(STOP)
     sleep(0.5)
-    #Tells the left and right servos to stop before going forward
+    # Tells the left and right servos to stop before going forward
 
     left.set_angle(LEFT_FWD)
     right.set_angle(RIGHT_FWD)
@@ -23,3 +23,10 @@ try:
     left.set_angle(STOP)
     right.set_angle(STOP)
     print("PASS: forward drive test complete")
+
+finally:
+    left.set_angle(STOP)
+    right.set_angle(STOP)
+    left.deinit()
+    right.deinit()
+# finally statement is a safety net so if the program crashes the code inside try - finally will always run before shutting down. left/right angle STOP tells the motors to shut down by forcing the wheels back to 90 degrees. de-init tells the pi pico to turn off (PWM) going to pins 26 and 27 to remove sounds (buzzing sounds) even though the motors are off.
