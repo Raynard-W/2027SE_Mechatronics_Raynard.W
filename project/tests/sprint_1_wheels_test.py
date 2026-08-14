@@ -12,7 +12,7 @@ STOP = 90
 LEFT_FWD = 180
 RIGHT_FWD = 0
 
-MOVE_TIME = 3  # seconds
+MOVE_TIME = 2  # seconds
 
 try:
     # Stop before movement
