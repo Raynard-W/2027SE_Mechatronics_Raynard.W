@@ -34,3 +34,73 @@ To implement core functions of the Autonomous Differential Drive Maze-Navigation
 ## Sprint Review
 
 ## Sprint Retrospective
+
+## Unit Test Summary Table
+
+| Test ID | Test Name              | What It Tests                                      | Input                                     | Expected Output                                       | Actual Output                           | Pass / Fail          |
+| ------- | ---------------------- | -------------------------------------------------- | ----------------------------------------- | ----------------------------------------------------- | --------------------------------------- | -------------------- |
+| T1-01   | Forward wheel movement | Both wheel servos drive the robot forward and stop | Run `sprint_1_wheels_test.py` on the Pico | Robot moves forward for the selected time, then stops | <!-- Write what physically happened --> | <!-- Pass / Fail --> |
+
+## Sprint Review
+
+<!-- Write after demonstrating Sprint 1. -->
+
+## Sprint Retrospective
+
+<!-- Write after reviewing Sprint 1. -->
+
+---
+
+## Sprint 2 — Goal
+
+<!-- Write one small, demonstrable capability. -->
+
+## Committed Items
+
+<!-- Add only Product Backlog IDs selected for Sprint 2. -->
+
+## Sprint Plan
+
+<!-- Write your build and test steps. -->
+
+## Unit Test Summary Table
+
+| Test ID | Test Name | What It Tests | Input | Expected Output | Actual Output | Pass / Fail |
+| ------- | --------- | ------------- | ----- | --------------- | ------------- | ----------- |
+| T2-01   |           |               |       |                 |               |             |
+
+## Sprint Review
+
+<!-- Write after demonstrating Sprint 2. -->
+
+## Sprint Retrospective
+
+<!-- Write after reviewing Sprint 2. -->
+
+---
+
+## Sprint 3 — Goal
+
+<!-- Write one small, demonstrable capability. -->
+
+## Committed Items
+
+<!-- Add only Product Backlog IDs selected for Sprint 3. -->
+
+## Sprint Plan
+
+<!-- Write your build and test steps. -->
+
+## Unit Test Summary Table
+
+| Test ID | Test Name | What It Tests | Input | Expected Output | Actual Output | Pass / Fail |
+| ------- | --------- | ------------- | ----- | --------------- | ------------- | ----------- |
+| T3-01   |           |               |       |                 |               |             |
+
+## Sprint Review
+
+<!-- Write after demonstrating Sprint 3. -->
+
+## Sprint Retrospective
+
+<!-- Write after reviewing Sprint 3. -->
