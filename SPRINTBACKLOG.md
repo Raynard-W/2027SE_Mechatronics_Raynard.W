@@ -38,6 +38,12 @@ Sprint_1_wheels_test.py successfully ran, propelling the motors forward for exac
 
 ## Committed Items
 
+| ID    | User Story              | Priority        | Acceptance Criteria | Status      |
+| ----- | ----------------------- | --------------- | ------------------- | ----------- |
+| PB-01 | [Write your user story] | High/Medium/Low | [Testable criteria] | Not Started |
+| PB-02 | [Write your user story] | High/Medium/Low | [Testable criteria] | Not Started |
+| PB-03 | [Write your user story] | High/Medium/Low | [Testable criteria] | Not Started |
+
 <!-- Add only Product Backlog IDs selected for Sprint 2. -->
 
 ## Sprint Plan
@@ -65,6 +71,12 @@ Sprint_1_wheels_test.py successfully ran, propelling the motors forward for exac
 <!-- Write one small, demonstrable capability. -->
 
 ## Committed Items
+
+| ID    | User Story              | Priority        | Acceptance Criteria | Status      |
+| ----- | ----------------------- | --------------- | ------------------- | ----------- |
+| PB-01 | [Write your user story] | High/Medium/Low | [Testable criteria] | Not Started |
+| PB-02 | [Write your user story] | High/Medium/Low | [Testable criteria] | Not Started |
+| PB-03 | [Write your user story] | High/Medium/Low | [Testable criteria] | Not Started |
 
 <!-- Add only Product Backlog IDs selected for Sprint 3. -->
 
