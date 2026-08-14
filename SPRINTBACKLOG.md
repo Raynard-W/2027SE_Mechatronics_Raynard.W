@@ -20,11 +20,6 @@ To implement core functions of the Autonomous Differential Drive Maze-Navigation
 ## Sprint Plan
 
 - make the robot drive forward continuously
--
-
-## Sprint Review
-
-## Sprint Retrospective
 
 ## Unit Test Summary Table
 
@@ -95,3 +90,32 @@ To implement core functions of the Autonomous Differential Drive Maze-Navigation
 ## Sprint Retrospective
 
 <!-- Write after reviewing Sprint 3. -->
+<!-- ...existing Sprint 3 content... -->
+
+---
+
+## Sprint 4 — Goal
+
+<!-- Write one small, demonstrable capability. -->
+
+## Committed Items
+
+<!-- Add only Product Backlog IDs selected for Sprint 4. -->
+
+## Sprint Plan
+
+<!-- Write your build and test steps. -->
+
+## Unit Test Summary Table
+
+| Test ID | Test Name | What It Tests | Input | Expected Output | Actual Output | Pass / Fail |
+| ------- | --------- | ------------- | ----- | --------------- | ------------- | ----------- |
+| T4-01   |           |               |       |                 |               |             |
+
+## Sprint Review
+
+<!-- Write after demonstrating Sprint 4. -->
+
+## Sprint Retrospective
+
+<!-- Write after reviewing Sprint 4. -->
