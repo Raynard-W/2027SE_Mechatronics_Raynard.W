@@ -3,5 +3,22 @@ from PiicoDev_VEML6040 import PiicoDev_VEML6040
 
 range_left = PiicoDev_Ultrasonic(id=[0, 0, 0, 0])
 range_right = PiicoDev_Ultrasonic(id=[1, 0, 0, 0])
-colour_sensor = PiicoDev_VEML6040
+colour_sensor = PiicoDev_VEML6040()
 # separate IDs for left and right sensors (V06)
+
+
+def get_min_distance_mm():
+    try:
+        left_dist = (
+            range_left.distance.mm
+        )  # calls distance mm from left sensor and asks for its readings
+        right_dist = (
+            range_right.distance.mm
+        )  # calls distance mm from right sensor and asks for its readings
+        return min(
+            left_dist, right_dist
+        )  # returns closest distance from either left or right sensor
+    except (
+        Exception
+    ):  # protection block try/except to catch errors before system crashes
+        return 9999  # gives a fake max distance so the robot keeps driving.
