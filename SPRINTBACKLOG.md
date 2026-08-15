@@ -22,11 +22,32 @@ To implement code for the motors to work and acheive continuous forward movement
 
 ## Sprint Review
 
-Sprint_1_wheels_test.py successfully ran, propelling the motors forward for exactly 2 seconds before stopping, as the servos received the angles (180 and 0)
+## Which committed items were delivered? Which weren't, and why?
 
-<!-- Write after demonstrating Sprint 1. -->
+The committed item delivered was KB-004. The robot successfully utilized its motors and executed continuous forward movement. No items were left undelivered as the code and specifications of the robot had to be stripped down to make it simple.
+
+## What did the Unit Test Summary Table reveal? (Refer to specific Test IDs.)
+
+Unit test T1-01 revealed that the rotation motors successfully responded to the PWM pins. This propelled the robot forward for exactly 2 seconds and shut down after without any errors.
+
+## What changes did this sprint produce in the Product Backlog (new items, re-prioritisations, removals)? List each change with its reason.
+
+- I moved KB-007 to sprint 2
+- It was easier to manage the separate code files in sprint 2 as sprint 1 was fully focused on getting the motors to drive forward. <!-- Write after demonstrating Sprint 1. -->
 
 ## Sprint Retrospective
+
+## What about your process worked well this sprint?
+
+Limiting the process of sprint 1 to just the wheels worked exceptionally well. It allowed me to make the process simple and not overcomplicated it by not doing multiple things at once. I also implemented a try/finally code process as it ensured that all the code inside this block ran and prevented any crashing.
+
+## What about your process worked badly?
+
+I intitially planned to make it go forward, rotate and overcome the obstacle all at once, overcomplicating things, causing my SPRINTBACKOG.md to be overcrowded and messy with everything trying to work at once.
+
+## What will you do differently in Sprint 2?
+
+I will use strict git commits with correct labels. After each unit test, I will commit. Every 10 or so lines of code, I will ensure each component of code works instead of trying to run the whole block of code at once.
 
 <!-- Write after reviewing Sprint 1. -->
 
