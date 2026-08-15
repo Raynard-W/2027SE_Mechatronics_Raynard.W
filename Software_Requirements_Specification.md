@@ -125,7 +125,7 @@ The project starts with a Waterfall approach regarding class diagrams and requir
 | ID    | Requirement                                                                                                                       | Priority | Verification                                                    |
 | ----- | --------------------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------- |
 | FR-8  | Robot must follow 2cm black line                                                                                                  | High     | Test with line sensors                                          |
-| FR-9  | Stop when an obstacle is detected within 10cm, then pivot 90 degrees, drive forward 10cm, then pivot again and continue its path. | High     | Measure the stop, turn and go forward distance.                 |
+| FR-9  | Stop when an obstacle is detected within 20cm, then pivot 90 degrees, drive forward 25cm, then pivot again and continue its path. | High     | Measure the stop, turn and go forward distance.                 |
 | FR-10 | Maintain the states : Stationary, moving, rotating, reversing, detecting obstacle, obstacle detected, line searching.             | High     | Make sure all states are implemented in code                    |
 | FR-11 | When a gap in the path occurs, robot should be in searching for line state and continue until line is found                       | High     | Have a small gap in the line and test the robot moving over it. |
 

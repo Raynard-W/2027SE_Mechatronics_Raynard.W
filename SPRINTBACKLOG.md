@@ -55,15 +55,19 @@ I will use strict git commits with correct labels. After each unit test, I will 
 
 ## Sprint 2 — Goal
 
+Connect both line sensors and ultrasonic rangefinders,
+implement the 1.5 line loss safety feature, and code
+obstacle avoidance
+
 <!-- Write one small, demonstrable capability. -->
 
 ## Committed Items
 
-| ID    | User Story              | Priority        | Acceptance Criteria | Status      |
-| ----- | ----------------------- | --------------- | ------------------- | ----------- |
-| PB-01 | [Write your user story] | High/Medium/Low | [Testable criteria] | Not Started |
-| PB-02 | [Write your user story] | High/Medium/Low | [Testable criteria] | Not Started |
-| PB-03 | [Write your user story] | High/Medium/Low | [Testable criteria] | Not Started |
+| ID     | User Story                                                                                                                   | Priority    | Acceptance Criteria                                                                                                                                         | Status      |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| KB-001 | As a warehouse manager, I want the robot to track the 2cm black line and ensure it stays on the path safely                  | High        | (1) The 3 sensors contrast the black line with a light surface (white)                                                                                      | Not Started |
+| KB-002 | As a floor worker, I want the robot to detect any obstacles in its pathway, with its left and right ultrasonic rangefinders. | High        | (1) The robot's ultrasonic rangefinders continuously scan distances ahead of its chassis. (2) The robot stops instantly if it detects anything within 20cm. | Not Started |
+| KB-007 | As a maintenance worker, I want the files of code neatly organized in order to fix bugs easily.                              | High/Medium | (1) putting the motor code, sensor code, and the maneuver code in clear separate files.                                                                     | Not Started |
 
 <!-- Add only Product Backlog IDs selected for Sprint 2. -->
 
