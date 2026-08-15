@@ -80,10 +80,10 @@ obstacle avoidance
 
 ## Unit Test Summary Table
 
-| Test ID | Test Name | What It Tests | Input | Expected Output | Actual Output | Pass / Fail |
-| ------- | --------- | ------------- | ----- | --------------- | ------------- | ----------- |
-| T2-01   |           |               |       |                 |               |             |
-| T2-02   | d         | d             | d     | d               | d             | d           |
+| Test ID | Test Name                  | What It Tests                            | Input                                                             | Expected Output                                                                  | Actual Output       | Pass / Fail |
+| ------- | -------------------------- | ---------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------- | ----------- |
+| T2-01   | 20cm obstacle detection    | If the robot stops for an obstacle.      | Place any object 15cm in front of the robot while it is driving.  | The servos and wheels stop, triggering it to implement it's 25cm maneuver pivot. | Waiting for testing | Not done    |
+| T2-02   | 1.5 second safety net stop | If the off track safety net timer works. | Move the currently moving robot and place it off the black track. | The wheels spin for 1.5 seconds, then turns off safely.                          | not tested          | not done    |
 
 ## Sprint Review
 
