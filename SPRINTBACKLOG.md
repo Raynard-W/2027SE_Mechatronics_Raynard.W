@@ -73,13 +73,17 @@ obstacle avoidance
 
 ## Sprint Plan
 
-<!-- Write your build and test steps. -->
+- Run basic code to verify that both i2c line sensors run properly
+- Implement an if statement. If an object is detected within 20cm, trigger an automatic stop and a 25cm detour pivot.
+- Implement a ticks.ms feature to measure time intervals. If the robot loses the line and stops detecting black, make the robot go forward for 1500 milliseconds before safely stopping.
+- Running physical tests to ensure implemented features correctly work.<!-- Write your build and test steps. -->
 
 ## Unit Test Summary Table
 
 | Test ID | Test Name | What It Tests | Input | Expected Output | Actual Output | Pass / Fail |
 | ------- | --------- | ------------- | ----- | --------------- | ------------- | ----------- |
 | T2-01   |           |               |       |                 |               |             |
+| T2-02   | d         | d             | d     | d               | d             | d           |
 
 ## Sprint Review
 
