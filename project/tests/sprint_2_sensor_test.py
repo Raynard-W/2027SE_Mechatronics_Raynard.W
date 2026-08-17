@@ -22,3 +22,10 @@ def get_min_distance_mm():
         Exception
     ):  # protection block try/except to catch errors before system crashes
         return 9999
+
+def is_on_line():
+    try:
+        data = colour_sensor.read_data() #VEML6040 Colour sensor reads the light off the floor.
+        return data['al'] < 50: # returns true if ambient data is below 50 (meaning is on black line)
+    except Exception:
+        return False
