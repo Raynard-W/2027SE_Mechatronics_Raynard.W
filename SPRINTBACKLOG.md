@@ -55,9 +55,7 @@ I will use strict git commits with correct labels. After each unit test, I will 
 
 ## Sprint 2 — Goal
 
-Connect both line sensors and ultrasonic rangefinders,
-implement the 1.5 line loss safety feature, and code
-obstacle avoidance
+With the conclusion of sprint 2, the robot will track paths on a black line. It should continuously follow the 2cm black path to track the maze, use its ultrasonic rangefinders to detect obstacles within a 20cm range, and execute 90 degree pivot maneuvers to dodge obstacles before returning to path finding.
 
 <!-- Write one small, demonstrable capability. -->
 
@@ -74,16 +72,15 @@ obstacle avoidance
 ## Sprint Plan
 
 - Run basic code to verify that both i2c line sensors run properly
-- Implement an if statement. If an object is detected within 20cm, trigger an automatic stop and a 25cm detour pivot.
-- Implement a ticks.ms feature to measure time intervals. If the robot loses the line and stops detecting black, make the robot go forward for 1500 milliseconds before safely stopping.
+- Code forward commands and opposite wheel commands to pivot and dodge obstacles.
 - Running physical tests to ensure implemented features correctly work.<!-- Write your build and test steps. -->
 
 ## Unit Test Summary Table
-
-| Test ID | Test Name                  | What It Tests                            | Input                                                             | Expected Output                                                                  | Actual Output       | Pass / Fail |
-| ------- | -------------------------- | ---------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------- | ----------- |
-| T2-01   | 20cm obstacle detection    | If the robot stops for an obstacle.      | Place any object 15cm in front of the robot while it is driving.  | The servos and wheels stop, triggering it to implement it's 25cm maneuver pivot. | Waiting for testing | Not done    |
-| T2-02   | 1.5 second safety net stop | If the off track safety net timer works. | Move the currently moving robot and place it off the black track. | The wheels spin for 1.5 seconds, then turns off safely.                          | not tested          | not done    |
+| Test ID | Test Name | What It Tests | Input | Expected Output | Actual Output | Pass / Fail |
+| ------- | --------- | ------------- | ----- | ---------------- | -------------- | ----------- |
+| T2-01   |Line navigation           |If the robot can safely follow the 2cm black line.               |Place the robot on a section of the black line.       |is_on_line() returns True. Both servos turn on and start driving.                  | d               |             d|
+| T2-02   |Obstacle detection           | If the robot can efficiently detect obstacles within its 200mm range.              |Place an obstacle within 15cm of the robot.       |                  |                |             |
+| T2-03   |           |               |       |                  |                |             |
 
 ## Sprint Review
 

@@ -1,7 +1,6 @@
 from PiicoDev_Ultrasonic import PiicoDev_Ultrasonic
 from PiicoDev_VEML6040 import PiicoDev_VEML6040
 
-
 class SensorManager:
     """manages the inputs from left and right rangefinders and tracking sensor"""
 
