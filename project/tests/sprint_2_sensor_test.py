@@ -1,31 +1,4 @@
-from PiicoDev_Ultrasonic import PiicoDev_Ultrasonic
-from PiicoDev_VEML6040 import PiicoDev_VEML6040
-
-range_left = PiicoDev_Ultrasonic(id=[0, 0, 0, 0])
-range_right = PiicoDev_Ultrasonic(id=[1, 0, 0, 0])
-colour_sensor = PiicoDev_VEML6040()
-# separate IDs for left and right sensors (V06)
-
-
-def get_min_distance_mm():
-    try:
-        left_dist = (
-            range_left.distance.mm
-        )  # calls distance mm from left sensor and asks for its readings
-        right_dist = (
-            range_right.distance.mm
-        )  # calls distance mm from right sensor and asks for its readings
-        return min(
-            left_dist, right_dist
-        )  # returns closest distance from either left or right sensor
-    except (
-        Exception
-    ):  # protection block try/except to catch errors before system crashes
-        return 9999
-
-def is_on_line():
-    try:
-        data = colour_sensor.read_data() #VEML6040 Colour sensor reads the light off the floor.
-        return data['al'] < 50: # returns true if ambient data is below 50 (meaning is on black line)
-    except Exception:
-        return False
+from py_scripts.sensors import SensorManager
+from machine import Pin, PWM
+from time import sleep
+from servo import Servo
