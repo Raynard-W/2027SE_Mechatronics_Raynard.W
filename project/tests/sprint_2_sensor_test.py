@@ -14,9 +14,14 @@ RIGHT_FWD = 0
 
 
 def stop():
-    left_wheel.set_angle(STOP)
-    right_wheel.set_angle(STOP)
+    left.set_angle(STOP)
+    right.set_angle(STOP)
 
 
 while True:
     distance = sensor.get_min_distance_mm()
+
+    if distance < 200:
+        print(f"Obstacle detected at {distance}mm!")
+        stop()
+        sleep(0.5)
