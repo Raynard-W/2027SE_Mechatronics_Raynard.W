@@ -26,17 +26,26 @@ while True:
         stop()
         sleep(0.5)
 
-    left.set_angle(0)
-    right.set_angle(180)
-    sleep(1.0)
+        left.set_angle(0)
+        right.set_angle(180)
+        sleep(1.0)
 
-    left.set_angle(LEFT_FWD)
-    right.set_angle(RIGHT_FWD)
-    sleep(2.0)
+        left.set_angle(LEFT_FWD)
+        right.set_angle(RIGHT_FWD)
+        sleep(2.0)
 
-    left.set_angle(180)
-    right.set_angle(0)
-    sleep(1.0)
+        left.set_angle(180)
+        right.set_angle(0)
+        sleep(1.0)
 
-    stop()
-    print("Obstacle cleared!")
+        stop()
+        print("Obstacle cleared!")
+
+    elif sensor.is_on_line():
+        left.set_angle(LEFT_FWD)
+        right.set_angle(RIGHT_FWD)
+
+    else:
+        stop()
+
+    sleep(0.1)
