@@ -25,3 +25,18 @@ while True:
         print(f"Obstacle detected at {distance}mm!")
         stop()
         sleep(0.5)
+
+    left.set_angle(0)
+    right.set_angle(180)
+    sleep(1.0)
+
+    left.set_angle(LEFT_FWD)
+    right.set_angle(RIGHT_FWD)
+    sleep(2.0)
+
+    left.set_angle(180)
+    right.set_angle(0)
+    sleep(1.0)
+
+    stop()
+    print("Obstacle cleared!")
