@@ -8,7 +8,7 @@ right = Servo(PWM(Pin(27)))
 STOP = 90
 LEFT_FWD = 180
 RIGHT_FWD = 0
-MOVE_TIME = 0
+MOVE_TIME = 2
 
 try:
     left.set_angle(STOP)
