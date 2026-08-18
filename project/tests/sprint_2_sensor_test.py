@@ -3,49 +3,59 @@ from machine import Pin, PWM
 from time import sleep
 from servo import Servo
 
-sensor = SensorManager()
+class RobotFacade:
+    def __init__(self):
+        self.sensor = SensorManager()
+        self.left = Servo(PWM(Pin(26)))
+        self.right = Servo(PWM(Pin(27)))
 
-left = Servo(PWM(Pin(26)))
-right = Servo(PWM(Pin(27)))
+        self.STOP = 90
+        self.LEFT_FWD = 180
+        self.RIGHT_FWD = 0
 
-STOP = 90
-LEFT_FWD = 180
-RIGHT_FWD = 0
-
-
-def stop():
-    left.set_angle(STOP)
-    right.set_angle(STOP)
+def stop(self):
+    self.left.set_angle(self.STOP)
+    self.right.set_angle(self.STOP)
 
 
-while True:
-    distance = sensor.get_min_distance_mm()
+def check_distance(self):
+    distance = self.sensor.get_min_distance_mm()
 
     if distance < 200:
         print(f"Obstacle detected at {distance}mm!")
-        stop()
+        self.stop()
         sleep(0.5)
 
-        left.set_angle(0)
-        right.set_angle(180)
+        self.left.set_angle(0)
+        self.right.set_angle(180)
         sleep(1.0)
 
-        left.set_angle(LEFT_FWD)
-        right.set_angle(RIGHT_FWD)
+        self.left.set_angle(self.LEFT_FWD)
+        self.right.set_angle(self.RIGHT_FWD)
         sleep(2.0)
 
-        left.set_angle(180)
-        right.set_angle(0)
+        self.left.set_angle(180)
+        self.right.set_angle(0)
         sleep(1.0)
 
-        stop()
+        self.stop()
         print("Obstacle cleared!")
 
-    elif sensor.is_on_line():
-        left.set_angle(LEFT_FWD)
-        right.set_angle(RIGHT_FWD)
+    elif self.sensor.is_on_line():
+        self.left.set_angle(self.LEFT_FWD)
+        self.right.set_angle(self.RIGHT_FWD)
 
     else:
-        stop()
+        self.stop()
 
+    sleep(0.1)
+
+
+
+
+# execution code
+robot = RobotFacade()
+print("Robot starting")
+while True:
+    robot.check_distance()
     sleep(0.1)
