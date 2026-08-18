@@ -84,10 +84,20 @@ With the conclusion of sprint 2, the robot will track paths on a black line. It 
 
 ## Sprint Review
 
+## Which committed items were delivered? Which weren't, and why?
+- KB-001 (Tracking Lines) and KB-002 (Obstacle Avoidance) were delivered, KB-005 (1.5 second lines loss timer) weren't.
+## What did the Unit Test Summary Table reveal? (Refer to specific Test IDs.)
+
+## What changes did this sprint produce in the Product Backlog (new items, re-prioritisations, removals)? List each change with its reason.
 <!-- Write after demonstrating Sprint 2. -->
 
 ## Sprint Retrospective
 
+## What about your process worked well this sprint?
+
+## What about your process worked badly?
+- I attempted to code complex 
+## What will you do differently in Sprint 2?
 <!-- Write after reviewing Sprint 2. -->
 
 ---
@@ -116,11 +126,23 @@ With the conclusion of sprint 2, the robot will track paths on a black line. It 
 | ------- | --------- | ------------- | ----- | --------------- | ------------- | ----------- |
 | T3-01   |           |               |       |                 |               |             |
 
+
 ## Sprint Review
 
-<!-- Write after demonstrating Sprint 3. -->
+## Which committed items were delivered? Which weren't, and why?
+
+## What did the Unit Test Summary Table reveal? (Refer to specific Test IDs.)
+
+## What changes did this sprint produce in the Product Backlog (new items, re-prioritisations, removals)? List each change with its reason.
+<!-- Write after demonstrating Sprint 2. -->
 
 ## Sprint Retrospective
+
+## What about your process worked well this sprint?
+
+## What about your process worked badly?
+
+## What will you do differently in Sprint 2?
 
 <!-- Write after reviewing Sprint 3. -->
 <!-- ...existing Sprint 3 content... -->
