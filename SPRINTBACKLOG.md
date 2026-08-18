@@ -97,7 +97,7 @@ With the conclusion of sprint 2, the robot will track paths on a black line. It 
 
 ## What about your process worked badly?
 - I attempted to code complex 
-## What will you do differently in Sprint 2?
+## What will you do differently in Sprint 3?
 <!-- Write after reviewing Sprint 2. -->
 
 ---
@@ -142,7 +142,6 @@ With the conclusion of sprint 2, the robot will track paths on a black line. It 
 
 ## What about your process worked badly?
 
-## What will you do differently in Sprint 2?
 
 <!-- Write after reviewing Sprint 3. -->
 <!-- ...existing Sprint 3 content... -->
