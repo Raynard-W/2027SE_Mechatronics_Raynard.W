@@ -53,8 +53,8 @@ See [Glossary](#11-glossary).
 
 ### 1.4 References
 
--
--
+-TempeHS MicroPython DevContainer template: https://github.com/TempeHS/TempeHS_MicroPython_DevContainer
+PiicoDev sensor libraries 
 - ***
 
 ## 2. Overall Description
@@ -79,7 +79,7 @@ This prototype is a control based mechatronic running on a microcontroller. It r
 
 ### 2.4 Operating Environment
 
-The mechatronic/vehicle operates in an flat, indoor warehouse.
+The mechatronic/vehicle operates in an flat, indoor area with a a continuous 2cm black line, which simulates a warehouse environment.
 
 ### 2.5 Design & Implementation Philosophy (Wagile)
 
@@ -95,14 +95,15 @@ The project starts with a Waterfall approach regarding class diagrams and requir
 | --- | -------------------- | ------------------------------------------------------------------------------------- |
 | C-1 | 10-20 ms tick budget | Execution loops must process every tick to avoid time lags or bugs in the system.     |
 | C-2 | Chassis dimensions   | The physical space of the structure is limited to 205mm in length and 115mm in width. |
-| C-3 | d                    | d                                                                                     |
-| C-4 | d                    | d                                                                                     |
-| C-5 | d                    | d                                                                                     |
-| C-6 | d                    | d                                                                                     |
+| C-3 | Battery power                     | The robot must run on a battery power, which limits its runtime.                                                                                    |
+| C-4 | One color sensor                    | Line detection uses one VEML6040 color sensor.                                                                                     |
+| C-5 | I2C bus sharing                    | The PiicoDev sensors ultrasonic, color, OLED operate on the same i2c bus and must use unique addresses.                                                                                     |
+| C-6 | Micropython on raspberry pi pico                    | All code must run within MicroPython's available library.                                                                                    |
 
 ### 3.2 Assumptions
 
 -It is assumed that the line markings are continuous and the power battery remains sufficient enough to power the servos.
+It is assumed that the battery is sufficiently charged to ensure it can withold the servos during testing and deployment.
 
 - ***
 
@@ -113,12 +114,12 @@ The project starts with a Waterfall approach regarding class diagrams and requir
 | ID   | Requirement                                                          | Priority | Verification                            |
 | ---- | -------------------------------------------------------------------- | -------- | --------------------------------------- |
 | FR-1 | System should continuously follow black line path                    | High     | Read colour sensors                     |
-| FR-2 | System should decide which path is clear of an obstacle              | High     | Check both left and right range sensors |
-| FR-3 | Make sure froward driving is stable using the ultrasonic range finer | High     | Testing distance calculations           |
-| FR-4 | Stop forward movement when obstacle is detected in range             | High     | Testing brakes when obstacle in range   |
-| FR-5 | The robot must pivot 90-degrees left or right.                       | High     | Testing wheels and turning              |
-| FR-6 | Continue on line path after rerouting                                | High     | Recovery path path finding tests        |
-| FR-7 | Stop systems when goal is reached                                    | High     | System complete tests                   |
+| FR-2 | System should decide wether an obstacle is ahead and within its range.           | High     | Check ultrasonic rangefinder. |
+| FR-3 | Make sure froward driving is stable。 | High     | Manual observations with testing.           |
+| FR-4 | Stop forward movement when obstacle is detected in range of 200mm             | High     | Testing brakes when obstacle in range   |
+| FR-5 | The robot must pivot approximately left or right during obstacle avoidance.                       | High     | Testing wheels and turning              |
+| FR-6 | Resume checking for line after avoiding obstacles.                             | Medium     | Observing robot behavior after obstacle is cleared.        |
+| FR-7 | Stop movement when line can no longer be detected.                                   | High     | Removing the line under the sensor and confirm the robot stops.                  |
 
 ### 4.2 State Management & Control
 
@@ -126,16 +127,16 @@ The project starts with a Waterfall approach regarding class diagrams and requir
 | ----- | --------------------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------- |
 | FR-8  | Robot must follow 2cm black line                                                                                                  | High     | Test with line sensors                                          |
 | FR-9  | Stop when an obstacle is detected within 20cm, then pivot 90 degrees, drive forward 25cm, then pivot again and continue its path. | High     | Measure the stop, turn and go forward distance.                 |
-| FR-10 | Maintain the states : Stationary, moving, rotating, reversing, detecting obstacle, obstacle detected, line searching.             | High     | Make sure all states are implemented in code                    |
-| FR-11 | When a gap in the path occurs, robot should be in searching for line state and continue until line is found                       | High     | Have a small gap in the line and test the robot moving over it. |
+| FR-10 | Maintain the states : Stationary, moving, rotating, reversing, detecting obstacle, obstacle detected, searching.             | High     | Make sure all states are implemented in code                    |
+| FR-11 | When a gap in the path occurs, robot should be in searching state and continue until line is found                       | High     | Have a small gap in the line and test the robot moving over it. |
 
 ### 4.3 User Interface (Observer Feedback)
 
 | ID    | Requirement                                                                                                                       | Priority | Verification                                                                                        |
 | ----- | --------------------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------- |
 | FR-12 | The OLED display will continuously update its current state when in operation                                                     | High     | Observing the OLED display screen while it is performing its movements                              |
-| FR-13 | Display its current obstacle distance and how far it is                                                                           | Low      | Place objects in its sensors range and verify the distance changed                                  |
-| FR-14 | Display an error message on the OLED display when unable to update its current state for the maintenance team to assist with bugs | Low      | When a path failure occurs test and implement an error message when unable to update current status |
+| FR-13 | Display its current obstacle distance and how far it is                                                                           | Low      | Not implemented in build.                                  |
+| FR-14 | Display an error message on the OLED display when unable to update its current state for the maintenance team to assist with bugs | Low      | Not implemented in build.
 
 ---
 
@@ -143,14 +144,14 @@ The project starts with a Waterfall approach regarding class diagrams and requir
 
 | ID    | Category | Requirement (measurable) | Target |
 | ----- | -------- | ------------------------ | ------ |
-| NFR-1 |          |                          |        |
-| NFR-2 |          |                          |        |
-| NFR-3 |          |                          |        |
-| NFR-4 |          |                          |        |
-| NFR-5 |          |                          |        |
-| NFR-6 |          |                          |        |
-| NFR-7 |          |                          |        |
-| NFR-8 |          |                          |        |
+| NFR-1 |Responsiveness          | The time between the robot detecting an obstacle within its range and stopping.                         |0.5 seconds        |
+| NFR-2 |Responsiveness          |Time between the OLED updating its state when a new action is being performed.                          |around 0.2 seconds.        |
+| NFR-3 |Accuracy           |The obstacle stopping distance should allow the robot to stop safely without collisions.                          |Stops within its range of 20cm.        |
+| NFR-4 |Reliability          | Sensor read failures should not crash the control loop                         |      Read failures return a fallback value instead of a bug/error.  |         
+| NFR-5 |Maintainability          |                        The servos, sensors, display are controlled by their own class.  |  Confirmed with code review.      |
+| NFR-6 |Testability          |            Each class can be unit tested independent of the full robot loop              |Ensure there is a test file for each class.        |
+| NFR-7 |power health          |                 The robot should operate continuously for unit testing without running out of battery health.         |10 minutes of continuous unit tesing.        |
+| NFR-8 |Documentation          |          Each git commit describes the change being made.                |Conventional git commits with correct formats.        |
 
 ---
 

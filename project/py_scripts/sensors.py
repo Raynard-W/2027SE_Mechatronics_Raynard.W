@@ -25,7 +25,7 @@ class SensorManager:
         except (
             Exception
         ):  # protection block try/except to catch errors before system crashes
-            return None
+            return 9999
 
     def is_on_line(self):
         try:
@@ -35,7 +35,7 @@ class SensorManager:
             print("RGB:", data, "Brightness:", brightness)
 
             # Replace this with a limit chosen from your own black/floor tests.
-            line_brightness_limit = YOUR_TESTED_LIMIT
+            line_brightness_limit = 600
             return brightness < line_brightness_limit
 
         except Exception:
