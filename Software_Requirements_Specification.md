@@ -161,12 +161,12 @@ It is assumed that the battery is sufficiently charged to ensure it can withold 
 
 | State | Indicator | Meaning |
 | ----- | --------- | ------- |
-|       |           |         |
-|       |           |         |
-|       |           |         |
-|       |           |         |
-|       |           |         |
-|       |           |         |
+|Obstacle detected       |"Obstacle detected!"           |An object has been detected within the range of 200mm ahead.         |
+|Rotating       |"Rotating"           |The robot is turning 90 degrees to clear the obstacle.         |
+|Searching       |"Searching"           |The robot is searching for the line.         |
+|Moving       |"Moving"           | The robot is driving forward        |
+|Reversing (not implemented)       |(Not implemented)            | Robot is driving backwards (reversing)        |
+|Stationary       |(not implemented)            | The robot is on but not moving.        |
 
 ### 6.2 UI Constraints
 
