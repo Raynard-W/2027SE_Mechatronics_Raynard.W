@@ -59,11 +59,11 @@ I will use strict git commits with correct labels. After each unit test, I will 
 
 ## Committed Items
 
-| ID    | User Story              | Priority        | Acceptance Criteria | Status      |
-| ----- | ----------------------- | --------------- | ------------------- | ----------- |
-| PB-01 | [Write your user story] | High/Medium/Low | [Testable criteria] | Not Started |
-| PB-02 | [Write your user story] | High/Medium/Low | [Testable criteria] | Not Started |
-| PB-03 | [Write your user story] | High/Medium/Low | [Testable criteria] | Not Started |
+| ID     | User Story                                                                                                            | Priority        | Acceptance Criteria | Status      |
+| ------ | --------------------------------------------------------------------------------------------------------------------- | --------------- | ------------------- | ----------- |
+| KB-005 | As a warehouse supervisor, I want the robot to communicate its current state of the vehicle so i know what its doing. | High/Medium     | [Testable criteria] | Not Started |
+| PB-02  | [Write your user story]                                                                                               | High/Medium/Low | [Testable criteria] | Not Started |
+| PB-03  | [Write your user story]                                                                                               | High/Medium/Low | [Testable criteria] | Not Started |
 
 <!-- Add only Product Backlog IDs selected for Sprint 2. -->
 
@@ -89,7 +89,7 @@ I will use strict git commits with correct labels. After each unit test, I will 
 
 ## Sprint 3 — Goal
 
-<!-- Write one small, demonstrable capability. -->
+- Add the OLED display feature to ensure that the robot can display its current state to a supervisor at a glance.<!-- Write one small, demonstrable capability. -->
 
 ## Committed Items
 
