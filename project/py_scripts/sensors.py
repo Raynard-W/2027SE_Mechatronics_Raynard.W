@@ -4,15 +4,12 @@ from PiicoDev_VEML6040 import PiicoDev_VEML6040
 class SensorManager:
     """manages the inputs from left and right rangefinders and tracking sensor"""
 
-
     def __init__(self):
         self.range_left = PiicoDev_Ultrasonic(id=[0, 0, 0, 0])
         self.range_right = PiicoDev_Ultrasonic(id=[1, 0, 0, 0])
         self.colour_sensor = PiicoDev_VEML6040()
 
-
-# separate IDs for left and right sensors (V06)
-
+    # separate IDs for left and right sensors (V06)
 
     def get_min_distance_mm(self):
         try:
@@ -28,16 +25,18 @@ class SensorManager:
         except (
             Exception
         ):  # protection block try/except to catch errors before system crashes
-            return 9999  # gives a fake max distance so the robot keeps driving.
-
+            return None
 
     def is_on_line(self):
         try:
-            data = (
-                self.colour_sensor.read_data()
-            )  # VEML6040 Colour sensor reads the light off the floor.
-            return (
-                data["al"] < 50
-            )  # returns true if ambient data is below 50 (meaning is on black line)
+            data = self.colour_sensor.readRGB()
+
+            brightness = data["red"] + data["green"] + data["blue"]
+            print("RGB:", data, "Brightness:", brightness)
+
+            # Replace this with a limit chosen from your own black/floor tests.
+            line_brightness_limit = YOUR_TESTED_LIMIT
+            return brightness < line_brightness_limit
+
         except Exception:
-            return False
+            return None

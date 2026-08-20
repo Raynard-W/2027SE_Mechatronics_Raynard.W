@@ -3,8 +3,8 @@ from time import sleep
 from servo import Servo
 
 # Fixed wheel-servo signal pins
-left = Servo(PWM(Pin(26)))
-right = Servo(PWM(Pin(27)))
+left = Servo(PWM(Pin(14)))
+right = Servo(PWM(Pin(15)))
 
 # Continuous-rotation servo values.
 # The wheels face opposite directions, so forward values are opposite.

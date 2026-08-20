@@ -6,8 +6,8 @@ from servo import Servo
 class RobotFacade:
     def __init__(self):
         self.sensor = SensorManager()
-        self.left = Servo(PWM(Pin(26)))
-        self.right = Servo(PWM(Pin(27)))
+        self.left = Servo(PWM(Pin(14)))
+        self.right = Servo(PWM(Pin(15)))
 
         self.STOP = 90
         self.LEFT_FWD = 180
@@ -20,6 +20,13 @@ class RobotFacade:
 
     def check_distance(self):
         distance = self.sensor.get_min_distance_mm()
+
+
+        if distance is None:
+            print("Distance reading failed")
+            self.stop()
+            return
+
 
         if distance < 200:
             print(f"Obstacle detected at {distance}mm!")

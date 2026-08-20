@@ -2,8 +2,8 @@ from machine import Pin, PWM
 from time import sleep
 from servo import Servo
 
-left = Servo(PWM(Pin(26)))
-right = Servo(PWM(Pin(27)))
+left = Servo(PWM(Pin(14)))
+right = Servo(PWM(Pin(15)))
 
 STOP = 90
 LEFT_FWD = 180
