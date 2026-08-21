@@ -6,7 +6,11 @@ import uos
 from machine import Pin
 
 # File name of the script to import
+<<<<<<< HEAD
 file_name = "sprint_2_sensor_test"
+=======
+file_name = "sprint_3_state_test"
+>>>>>>> sprint-3
 
 SCRIPT_DIRECTORY = "/py_scripts"
 CONTEXT_RADIUS = 2

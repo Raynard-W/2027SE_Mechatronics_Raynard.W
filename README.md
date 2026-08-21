@@ -9,9 +9,9 @@ An autonomous differential drive robot built to transport goods around a warehou
 
 ## Status
 
-- **Current sprint:** Sprint 2 <number>
-- **Last increment delivered:** Ensured motors worked and robot was able to drive forward continuously <what is done>
-- **Next planned increment:** Sprint 2 - Ensure line sensors work,integrate the 10cm range obstacle feature, and 90 degree maneuvers to avoid obstacles<what is next>
+- **Current sprint:** Sprint 3 <number>
+- **Last increment delivered:** Implemented code for state display and combined it into RobotFacade. <what is done>
+- **Next planned increment:**
 
 ## How to run
 

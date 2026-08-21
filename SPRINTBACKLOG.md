@@ -61,11 +61,11 @@ With the conclusion of sprint 2, the robot will track paths on a black line. It 
 
 ## Committed Items
 
-| ID     | User Story                                                                                                                   | Priority    | Acceptance Criteria                                                                                                                                         | Status      |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| KB-001 | As a warehouse manager, I want the robot to track the 2cm black line and ensure it stays on the path safely                  | High        | (1) The 3 sensors contrast the black line with a light surface (white)                                                                                      | Code delivered however testing failed |
-| KB-002 | As a floor worker, I want the robot to detect any obstacles in its pathway, with its left and right ultrasonic rangefinders. | High        | (1) The robot's ultrasonic rangefinders continuously scan distances ahead of its chassis. (2) The robot stops instantly if it detects anything within 20cm. | Not delivered |
-| KB-007 | As a maintenance worker, I want the files of code neatly organized in order to fix bugs easily.                              | High/Medium | (1) putting the motor code, sensor code, and the maneuver code in clear separate files.                                                                     | Not delivered |
+| ID     | User Story                                                                                                            | Priority        | Acceptance Criteria | Status      |
+| ------ | --------------------------------------------------------------------------------------------------------------------- | --------------- | ------------------- | ----------- |
+| KB-005 | As a warehouse supervisor, I want the robot to communicate its current state of the vehicle so i know what its doing. | High/Medium     | [Testable criteria] | Not Started |
+| PB-02  | [Write your user story]                                                                                               | High/Medium/Low | [Testable criteria] | Not Started |
+| PB-03  | [Write your user story]                                                                                               | High/Medium/Low | [Testable criteria] | Not Started |
 
 <!-- Add only Product Backlog IDs selected for Sprint 2. -->
 
@@ -103,8 +103,8 @@ Splitting each hardware component into a separate class and pairing it with a te
 ---
 
 ## Sprint 3 — Goal
-- With the conclusion of sprint 3, the robot will be able to relay its current state to a human supervisor on request via the OLED display and update its state based on the same line detection and obstacle avoidance logic built from sprint 2.
-<!-- Write one small, demonstrable capability. -->
+
+- Add the OLED display feature to ensure that the robot can display its current state to a supervisor at a glance.<!-- Write one small, demonstrable capability. -->
 
 ## Committed Items
 

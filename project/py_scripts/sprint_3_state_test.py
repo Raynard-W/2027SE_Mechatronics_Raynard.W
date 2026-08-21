@@ -1,4 +1,4 @@
-from display import StateDisplay
+from py_scripts.display import StateDisplay
 from sensors import SensorManager
 from machine import Pin, PWM
 from time import sleep
@@ -63,3 +63,9 @@ class RobotFacade:
             self.stop()
 
         sleep(0.1)
+
+
+robot = RobotFacade()
+print("Sprint 3 test start")
+while True:
+    robot.check_distance()
