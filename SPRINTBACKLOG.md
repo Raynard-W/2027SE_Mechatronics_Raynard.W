@@ -63,9 +63,9 @@ With the conclusion of sprint 2, the robot will track paths on a black line. It 
 
 | ID     | User Story                                                                                                                   | Priority    | Acceptance Criteria                                                                                                                                         | Status      |
 | ------ | ---------------------------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| KB-001 | As a warehouse manager, I want the robot to track the 2cm black line and ensure it stays on the path safely                  | High        | (1) The 3 sensors contrast the black line with a light surface (white)                                                                                      | Not Started |
-| KB-002 | As a floor worker, I want the robot to detect any obstacles in its pathway, with its left and right ultrasonic rangefinders. | High        | (1) The robot's ultrasonic rangefinders continuously scan distances ahead of its chassis. (2) The robot stops instantly if it detects anything within 20cm. | Not Started |
-| KB-007 | As a maintenance worker, I want the files of code neatly organized in order to fix bugs easily.                              | High/Medium | (1) putting the motor code, sensor code, and the maneuver code in clear separate files.                                                                     | Not Started |
+| KB-001 | As a warehouse manager, I want the robot to track the 2cm black line and ensure it stays on the path safely                  | High        | (1) The 3 sensors contrast the black line with a light surface (white)                                                                                      | Not delivered |
+| KB-002 | As a floor worker, I want the robot to detect any obstacles in its pathway, with its left and right ultrasonic rangefinders. | High        | (1) The robot's ultrasonic rangefinders continuously scan distances ahead of its chassis. (2) The robot stops instantly if it detects anything within 20cm. | Not delivered |
+| KB-007 | As a maintenance worker, I want the files of code neatly organized in order to fix bugs easily.                              | High/Medium | (1) putting the motor code, sensor code, and the maneuver code in clear separate files.                                                                     | Not delivered |
 
 <!-- Add only Product Backlog IDs selected for Sprint 2. -->
 
@@ -85,21 +85,21 @@ With the conclusion of sprint 2, the robot will track paths on a black line. It 
 ## Sprint Review
 
 ## Which committed items were delivered? Which weren't, and why?
-- KB-001 (Tracking Lines) and KB-002 (Obstacle Avoidance) were delivered, KB-005 (1.5 second lines loss timer) weren't.
+- KB-001 (Tracking Lines), KB-002 (Obstacle Avoidance), KB-005 (1.5 second lines loss timer) all were not delivered,code gave import and startup errors when trying to run the code for Tracking lines and obstacle avoidance on the RobotFacade class. 1.5 second line loss was wiped from the process and not implemented at all due to trying to simplify the project process.
 ## What did the Unit Test Summary Table reveal? (Refer to specific Test IDs.)
-
+T2-01, T2-02, T2-03 all failed due to ImportErrors. (from py_scripts.sensors import SensorManager) could not be resolved. This revealed that better structural code review would have caught the bugs and resolved them. 
 ## What changes did this sprint produce in the Product Backlog (new items, re-prioritisations, removals)? List each change with its reason.
 <!-- Write after demonstrating Sprint 2. -->
-
+- KB-003, the 1.5 second line loss timer which was originally planned was not implemented. Due to testing and being unable to run the line sensor code and tests, this feature could not be implemented.
 ## Sprint Retrospective
 
 ## What about your process worked well this sprint?
-
+Splitting each hardware component into a separate class and pairing it with a test file that matched its name made it easy to locate where the files were.
 ## What about your process worked badly?
-- I attempted to code complex 
+- The class methods were written with repeating import and attribute errors, causing the code to not run.
 ## What will you do differently in Sprint 3?
 <!-- Write after reviewing Sprint 2. -->
-
+- Try to ensure these errors do not occur again, carefully check code. I will keep the class file and test file structure.
 ---
 
 ## Sprint 3 — Goal
