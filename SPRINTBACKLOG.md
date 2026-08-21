@@ -78,9 +78,9 @@ With the conclusion of sprint 2, the robot will track paths on a black line. It 
 ## Unit Test Summary Table
 | Test ID | Test Name | What It Tests | Input | Expected Output | Actual Output | Pass / Fail |
 | ------- | --------- | ------------- | ----- | ---------------- | -------------- | ----------- |
-| T2-01   |Line navigation           |If the robot can safely follow the 2cm black line.               |Place the robot on a section of the black line.       |is_on_line() returns True. Both servos turn on and start driving.                  | d               |             d|
-| T2-02   |Obstacle detection           | If the robot can efficiently detect obstacles within its 200mm range.              |Place an obstacle within 15cm of the robot.       | Distance < 200 triggers, causing the stop function to run and the robot stops immediately                  |  d              |   d          |
-| T2-03   |90 Obstacle maneuver           | If the robot can do 90 degree pivots away from the obstacle and execute maneuvers.              |Triggered checking obstacles and lets the robot do its obstacle avoidance.       |Turns left, then drives forward for 2 seconds (25 cm) and spins back right.                  |d                |   d          |
+| T2-01   |Line navigation           |If the robot can safely follow the 2cm black line.               |Place the robot on a section of the black line.       |is_on_line() returns True. Both servos turn on and start driving.                  | Did not execute. Startup error: 'ImportError: no module named 'sensors'.               |             Fail|
+| T2-02   |Obstacle detection           | If the robot can efficiently detect obstacles within its 200mm range.              |Place an obstacle within 15cm of the robot.       | Distance < 200 triggers, causing the stop function to run and the robot stops immediately                  |  Did not execute, startup import error              |   Fail          |
+| T2-03   |90 Obstacle maneuver           | If the robot can do 90 degree pivots away from the obstacle and execute maneuvers.              |Triggered checking obstacles and lets the robot do its obstacle avoidance.       |Turns left, then drives forward for 2 seconds (25 cm) and spins back right.                  |Did not execute. Startup import error.                |   Fail          |
 
 ## Sprint Review
 
