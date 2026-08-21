@@ -30,7 +30,6 @@ class RobotFacade:
             sleep(0.1)
             return
 
-
         if distance < 200:
             self.display.show("Obstacle!")
             print(f"Obstacle detected at {distance}mm!")
