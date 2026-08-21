@@ -208,11 +208,11 @@ It is assumed that the battery is sufficiently charged to ensure it can withold 
 
 | ID    | Requirement | OOP Technique |
 | ----- | ----------- | ------------- |
-| OOP-1 |The robot's behaviour is controlled through the RobotFacade class which combines the servo, sensor and display classes.             | Facade pattern / composition              |
-| OOP-2 |             |               |
-| OOP-3 |             |               |
-| OOP-4 |             |               |
-| OOP-5 |             |               |
+| OOP-1 |The robot's behavior is controlled through the RobotFacade class which combines the servo, sensor and display classes.             | Facade pattern / composition              |
+| OOP-2 |Servo hardware details are hidden behind a set_angle() interface.             |Encapsulation.               |
+| OOP-3 |Sensor reading is hidden behind SensorManager and only reveals get_min_distance_mm() and is_on_line()             |Encapsulation               |
+| OOP-4 |Display code is in its own StateDisplay class.             |Encapsulation               |
+| OOP-5 |Each class is testable and reachable through its own unit test file.             |Single Responsibility.               |
 
 ---
 
@@ -220,12 +220,12 @@ It is assumed that the battery is sufficiently charged to ensure it can withold 
 
 | Requirement ID | Acceptance Criterion (Definition of Done) | Test Type | Evidence |
 | -------------- | ----------------------------------------- | --------- | -------- |
-|                |                                           |           |          |
-|                |                                           |           |          |
-|                |                                           |           |          |
-|                |                                           |           |          |
-|                |                                           |           |          |
-|                |                                           |           |          |
+|FR4, FR-9                |Robot stops within 200mm of a detected obstacle                                           |Unit test.           |Robot output (failed)          |
+|FR-5, FR-9                | Robot turns away and back towards its original pathway.                                           |Hardware test           |Robot observation (failed)          |
+|FR-8                |is_on_line() returns True if over the black line and False if not.                                           |Unit test           |Color test readings (failed)          |
+|FR-10, FR-12                |OLED displays Obstacle detected!/Rotating/Moving/Searching at correct times.                                           |Unit test           |Test_state_display.py output (failed)          |
+|NFR-4                |Sensor read failure does not crash control loop.                                           |Unit test           |Error test, show safe fallback instead of bug. (failed)          |
+
 
 ---
 
