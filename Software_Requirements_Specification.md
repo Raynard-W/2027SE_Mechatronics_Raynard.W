@@ -180,35 +180,35 @@ It is assumed that the battery is sufficiently charged to ensure it can withold 
 | --------- | ------- | --- | ------------------------ |
 |Raspberry pi pico           | Microcontroller         |1     |                          d|
 |Custom power conditioner board           |Voltage regulation         |1     |d                          |
-|           |         |     |                          |
-|           |         |     |                          |
-|           |         |     |                          |
-|           |         |     |                          |
-|           |         |     |                          |
-|           |         |     |                          |
+|LiPo 18650 battery           |Power Supply         |    2 |d                          |
+|PiicoDev ultrasonic rangefinder (I²C)           |Distance sensing         |1-2     | d                         |
+|PiicoDev SSD1306 OLED display (I²C)           | Supervisor Display        |1    |  d                        |
+|PiicoDev VEML6040 colour sensor (I²C)           |Surface/line colour         |1     |  x                        |
+|Line-following sensors (digital and analog GPIO)           |Path detection         |optional     | d                         |
 
 ### 7.2 Software / Hardware Interfaces
 
--
--
--
+-All PiicoDev sensors communicate with the raspberry pico on a shared i2C bus.
+
+-The OLED display is controlled by the PiicoDev_SSD1306 library, called by a custom StateDisplay class.
+
+-Servos are run by PWM signals generated from Pico's GPIO pins.
 
 ### 7.3 Power Requirements (Summary)
 
-| Parameter                    | Value |
-| ---------------------------- | ----- |
-| Supply voltage               |       |
-| Estimated total current draw |       |
-| Battery capacity             |       |
-| Estimated runtime            |       |
+| Parameter                    | Value                                                                 |
+| ---------------------------- | --------------------------------------------------------------------- |
+| Supply voltage               | 7.4 V nominal (6.0V - 8.4V)                |
+| Estimated total current draw | 450–850 mA              |
+| Battery capacity             | 2200 mAh                 |
+| Estimated runtime            | ~1.8–3.4 h practical continuous movement |
 
----
 
 ## 8. Data & Object-Oriented Design Requirements
 
 | ID    | Requirement | OOP Technique |
 | ----- | ----------- | ------------- |
-| OOP-1 |             |               |
+| OOP-1 |The robot's behaviour is controlled through the RobotFacade class which combines the servo, sensor and display classes.             | Facade pattern / composition              |
 | OOP-2 |             |               |
 | OOP-3 |             |               |
 | OOP-4 |             |               |
