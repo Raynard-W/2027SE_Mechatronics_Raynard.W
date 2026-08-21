@@ -169,7 +169,7 @@ It is assumed that the battery is sufficiently charged to ensure it can withold 
 |Stationary       |(not implemented)            | The robot is on but not moving.        |
 
 ### 6.2 UI Constraints
-
+- The OLED is 128x64 pixels, so messages would be shown through 1-2 small phrases instead of detailed sentences. 
 ---
 
 ## 7. Hardware & Interface Requirements
@@ -178,8 +178,8 @@ It is assumed that the battery is sufficiently charged to ensure it can withold 
 
 | Component | Purpose | Qty | Interface (pin/protocol) |
 | --------- | ------- | --- | ------------------------ |
-|           |         |     |                          |
-|           |         |     |                          |
+|Raspberry pi pico           | Microcontroller         |1     |                          d|
+|Custom power conditioner board           |Voltage regulation         |1     |d                          |
 |           |         |     |                          |
 |           |         |     |                          |
 |           |         |     |                          |
