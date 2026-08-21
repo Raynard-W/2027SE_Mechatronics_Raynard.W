@@ -1,5 +1,5 @@
 from py_scripts.display import StateDisplay
-from py_scripts.sensors import SensorManager
+from sensors import SensorManager
 from machine import Pin, PWM
 from time import sleep
 from servo import Servo
@@ -9,8 +9,8 @@ class RobotFacade:
     def __init__(self):
         self.sensor = SensorManager()
         self.display = StateDisplay()
-        self.left = Servo(PWM(Pin(26)))
-        self.right = Servo(PWM(Pin(27)))
+        self.left = Servo(PWM(Pin(14)))
+        self.right = Servo(PWM(Pin(15)))
 
         self.STOP = 90
         self.LEFT_FWD = 180
@@ -22,6 +22,13 @@ class RobotFacade:
 
     def check_distance(self):
         distance = self.sensor.get_min_distance_mm()
+
+        if distance is None:
+            self.display.show("No Distance")
+            print("Distance reading failed")
+            self.stop()
+            sleep(0.1)
+            return
 
         if distance < 200:
             self.display.show("Obstacle!")
@@ -56,3 +63,9 @@ class RobotFacade:
             self.stop()
 
         sleep(0.1)
+
+
+robot = RobotFacade()
+print("Sprint 3 test start")
+while True:
+    robot.check_distance()
