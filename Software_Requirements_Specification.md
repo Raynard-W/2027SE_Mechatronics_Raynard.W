@@ -178,14 +178,15 @@ It is assumed that the battery is sufficiently charged to ensure it can withold 
 
 | Component | Purpose | Qty | Interface (pin/protocol) |
 | --------- | ------- | --- | ------------------------ |
-|Raspberry pi pico           | Microcontroller         |1     |                          d|
-|Custom power conditioner board           |Voltage regulation         |1     |d                          |
-|LiPo 18650 battery           |Power Supply         |    2 |d                          |
-|PiicoDev ultrasonic rangefinder (I²C)           |Distance sensing         |1-2     | d                         |
-|PiicoDev SSD1306 OLED display (I²C)           | Supervisor Display        |1    |  d                        |
-|PiicoDev VEML6040 colour sensor (I²C)           |Surface/line colour         |1     |  x                        |
-|Line-following sensors (digital and analog GPIO)           |Path detection         |optional     | d                         |
-
+|Raspberry pi pico           | Microcontroller         |1     |                          -|
+|Custom power conditioner board           |Voltage regulation         |1     |-                         |
+|LiPo 18650 battery           |Power Supply         |    2 |-                          |
+|PiicoDev ultrasonic rangefinder (I²C)           |Distance sensing         |1-2     | I2C                         |
+|PiicoDev SSD1306 OLED display (I²C)           | Supervisor Display        |1    |  I2C, 128x64 resolution                        |
+|PiicoDev VEML6040 colour sensor (I²C)           |Surface/line colour         |1     |  I2C                        |
+|Line-following sensors (digital and analog GPIO)           |Path detection         |optional     | -                         |
+|Continuous rotation servo     |Left wheel drive       |1     |PWM, GPIO 14
+|Continuous rotation servo wheel drive     |Right wheel drive       |1     |PWM, GPIO 15
 ### 7.2 Software / Hardware Interfaces
 
 -All PiicoDev sensors communicate with the raspberry pico on a shared i2C bus.
@@ -233,18 +234,18 @@ It is assumed that the battery is sufficiently charged to ensure it can withold 
 
 ### 10.1 Dependencies
 
--
--
--
+-The TempeHS DevContainer template and Pi Pico Bridge tool must function properly for code to upload and run correctly.
+-PiicoDev sensor libraries are correcely installed and imported on the Pico (PiicoDev_Ultrasonic, PiicoDev_VEML6040, PiicoDev_SSD1306)
+-A properly tested line_brightness_limit value taken from testing of the robot's color sensor and test surface is requires to ensure is_on_line() to work properly.
 
 ### 10.2 Risk Register
 
 | ID  | Risk | Likelihood | Impact | Mitigation |
 | --- | ---- | ---------- | ------ | ---------- |
-| R-1 |      |            |        |            |
-| R-2 |      |            |        |            |
-| R-3 |      |            |        |            |
-| R-4 |      |            |        |            |
+| R-1 |The color sensor cannot detect wether the lines curve, causing the robot to lose the line on curves.      |High            |Medium        |Known as a limitation. Basic line following and detection would be sufficient.            |
+| R-2 |The I2C addresses clash together with the two ultrasonic rangefinders if not set up properly.      |Medium            |High        |Ensuring proper address values in code before unit testing.            |
+| R-3 |line_brightness_limit is light dependant and may need adjustments in other areas.      |Medium            |Medium        |The line_brightness_limit value is determined through testing in the specific environment to ensure no future errors with lighting.            |
+| R-4 |Battery running out during unit testing may lead to sensor faults or errors.      |Low            |High        |Make sure battery is fully charged before testing.            |
 
 ---
 
@@ -252,12 +253,12 @@ It is assumed that the battery is sufficiently charged to ensure it can withold 
 
 | Term | Definition |
 | ---- | ---------- |
-|      |            |
-|      |            |
-|      |            |
-|      |            |
-|      |            |
-|      |            |
+| I2C     |two wire communication protocol used to connect sensors, displays to the Pico            |
+|PWM      |(Pulse - Width Modulation) - used to control servo speed.            |
+|PiicoDev      |A range of I2C modules utilized for this project.            |
+|WAgile      |A hybrid project management strategy combining Waterfall(Linear planning method) and Agile (iterative approach broken down into short cycles) to ensure productivity.            |
+|Encapsulation      |Hidding internal complex code details behind a class method.            |
+|Facade      |A single class that simplifies all other subsystems, in this case RobotFacade which drives servos, calibrates sensors and display.           |
 
 ---
 
@@ -265,9 +266,12 @@ It is assumed that the battery is sufficiently charged to ensure it can withold 
 
 | Version | Date | Author | Changes |
 | ------- | ---- | ------ | ------- |
-|         |      |        |         |
-|         |      |        |         |
-
+|v1.O         |03/08/2026      |Raynard Widagdo        |Initial SRS draft made.         |
+|v1.1         |9/08/2026      |Raynard Widagdo        |SRS completed up to 5.0         |
+|v1.2         |20/08/2026      |Raynard Widagdo        |completed uo to 6.0         |
+|v1.3         |210/08/2026      |Raynard Widagdo        |Filled in NFR, UI, Hardware, OOP, Test Mapping, Risks, Glossary based on code.         |
+|v1.4         |21/08/2026      |Raynard Widagdo        |SRS complete.         |
 ---
 
 > **Sign-off:**
+Raynard Widagdo
