@@ -23,6 +23,14 @@ class RobotFacade:
     def check_distance(self):
         distance = self.sensor.get_min_distance_mm()
 
+        if distance is None:
+            self.display.show("No Distance")
+            print("Distance reading failed")
+            self.stop()
+            sleep(0.1)
+            return
+
+
         if distance < 200:
             self.display.show("Obstacle!")
             print(f"Obstacle detected at {distance}mm!")
