@@ -173,3 +173,26 @@
 
 ## Next step
 - Finish all documentation.
+
+
+## Date
+23 August 2026
+
+
+## What I worked on
+
+
+- Chose parallel as my installation method. Keep sprint 1 as a fallback and attempt sprint 2 and 3 build.  
+- Tagged main branch as v1.0-demo
+- Made by DEMOBOOK.md and documented startup guides, expected behaviour of the robot and errors if something goes wrong.
+
+
+## What went wrong
+
+- The sprint 2 and 3 code has not been implemented so it might pose a risk on implementation day. 
+
+## What I decided and why
+- Continue with the parallel method as having the sprint 1 fallback ensures something runs and does not completely fail.
+
+## Next step
+- Start on the 2 page report. 
