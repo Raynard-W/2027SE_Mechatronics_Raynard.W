@@ -3,14 +3,14 @@ from sensors import SensorManager
 from machine import Pin, PWM
 from time import sleep
 from servo import Servo
-
+from config import LEFT_SERVO_PIN, RIGHT_SERVO_PIN, OBSTACLE_DISTANCE_MM
 
 class RobotFacade:
     def __init__(self):
         self.sensor = SensorManager()
         self.display = StateDisplay()
-        self.left = Servo(PWM(Pin(14)))
-        self.right = Servo(PWM(Pin(15)))
+        self.left = Servo(PWM(Pin(LEFT_SERVO_PIN)))
+        self.right = Servo(PWM(Pin(RIGHT_SERVO_PIN)))
 
         self.STOP = 90
         self.LEFT_FWD = 180
